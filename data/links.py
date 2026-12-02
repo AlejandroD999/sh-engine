@@ -76,7 +76,7 @@ def form_links():
     insert_links(rows)
     print("Successfully formed links")
 
-def get_graph_conns():
+def get_connections():
     create_links_table()
 
     print("Getting links...")
