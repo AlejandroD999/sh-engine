@@ -41,8 +41,7 @@ def insert_page(title, timestamp, text):
 
         cur.close()
 
-# Insert ranked scores
-def insert_scores(scores):
+def update_scores(scores):
     create_pages_table()
 
     if not scores:
@@ -57,10 +56,6 @@ def insert_scores(scores):
         cur.executemany(query, scores_data)
 
         cur.close()
-
-
-
-
 
 # Get page data and return as a dict object
 def get_pages():
