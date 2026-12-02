@@ -5,7 +5,7 @@ import networkx as nx
 #   - When finishing, make own if needed
 # demo: use pagerank class from networkx
 
-def rank(connections):
+def score(connections):
     # TODO Improve ranking: all pages have same score
 
     if not connections:
@@ -19,5 +19,5 @@ def rank(connections):
 
     return nx.pagerank(graph, alpha=0.85)
 
-
-# TODO Insert rank scores into each article
+def submit_scores(scores):
+    pass 
