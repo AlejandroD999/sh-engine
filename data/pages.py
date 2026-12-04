@@ -99,9 +99,20 @@ def get_ids():
         cur.close()
     return ids
 
+# TODO Query Article Fetch: get articles that match the query
+def query_fetch(query):
 
+    if not query:
+        print("Query Fetch invalid: query not provided")
+        return
+    create_pages_table()
 
+    print(query)
+    with connect_to_db() as conn:
+        cur = conn.cursor()
+        cur.execute("SELECT * FROM pages WHERE title LIKE ?", (f"%{query}%",))
 
-
-
-
+        pages = cur.fetchall()
+        cur.close()
+         
+    return pages 
