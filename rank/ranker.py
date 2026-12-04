@@ -1,13 +1,11 @@
-from data.pages import get_ids
+from data.pages import get_ids, update_scores
 from data.links import get_connections
 import networkx as nx
 
 # TODO Make demo pagerank (don't remake the wheel)
 #   - When finishing, make own if needed
-# demo: use pagerank class from networkx
 
 def page_rank(connections):
-    # TODO Improve ranking: all pages have same score
 
     if not connections:
         return 
@@ -20,13 +18,11 @@ def page_rank(connections):
 
     return nx.pagerank(graph, alpha=0.85)
 
-def submit_scores(scores):
-    pass 
-
 # Executes process of ranking
 def rank():
     conns = get_connections()
+    page_score = page_rank(conns)
     # TODO Increase methods of scoring 
-    score = page_rank(conns)
 
-    return score
+    update_scores(page_score)
+

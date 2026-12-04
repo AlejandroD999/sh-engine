@@ -45,7 +45,7 @@ def update_scores(scores):
     create_pages_table()
 
     if not scores:
-        print("Scores data not provided")
+        print("Scores not provided")
         return
 
     query = "UPDATE pages SET score=? WHERE id=?"

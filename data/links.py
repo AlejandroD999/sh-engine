@@ -43,6 +43,7 @@ def insert_links(row_data: list):
 
 # TODO Improve: extraction not accurate
 def extract_links(article_text: str):
+    # TODO Check differences in words e.g -> Humans and Human and Human being <- considered three different
     links_set = set() 
 
     if not article_text:
@@ -79,7 +80,7 @@ def form_links():
 def get_connections():
     create_links_table()
 
-    print("Getting links...")
+    print("Getting connections...")
     with connect_to_db() as conn:
         cur = conn.cursor()
         
@@ -87,5 +88,5 @@ def get_connections():
         links = cur.fetchall()
 
         cur.close()
-    print("Links retrieved")
+    print("Connections retrieved")
     return links

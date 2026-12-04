@@ -6,4 +6,4 @@ parsed = parse(parser)
 
 shen = SearchEngine(parsed.query)
 """
-print(rank())
+rank()
