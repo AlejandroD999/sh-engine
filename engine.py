@@ -1,7 +1,7 @@
 from data.links import get_filtered_connections
 from data.pages import query_fetch
 from query.query_processor import QueryProcessor
-from rank.ranker import rank
+from rank.ranker import sub_rank
 
 class SearchEngine:
     def __init__(self, query):
@@ -20,9 +20,7 @@ class SearchEngine:
 
         # TODO Rank articles
         filtered_connections = get_filtered_connections(pages_id)
-
-
+        ranked = sub_rank(filtered_connections)
 
         # TODO Return top articles (Maybe title of top 20)
-
 

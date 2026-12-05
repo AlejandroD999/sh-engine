@@ -19,10 +19,18 @@ def page_rank(connections):
     return nx.pagerank(graph, alpha=0.85)
 
 # Executes process of ranking
-def rank():
+def global_rank():
     conns = get_connections()
+
     page_score = page_rank(conns)
-    # TODO Increase methods of scoring 
 
     update_scores(page_score)
 
+def sub_rank(conns):
+    if not conns:
+        print("Failed rank: connections not provided")
+
+    page_score = page_rank(conns)
+    # TODO Increase methods of scoring 
+
+    return page_score
