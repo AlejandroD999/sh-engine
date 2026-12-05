@@ -59,15 +59,18 @@ class QueryProcessor:
         # Transforms and filters query
         
         # Phase 1: Segment query
+        print("Processing query...")
         split_query = self.segment_query() 
              
         # Phase 2: Spellcheck
         corrected_query = self.spell_check(split_query)
+        print("Spellcheck: completed")
         
         # TODO Phase 3: Filter stop words
 
         # Phase 4: Stem query
         stemmed_query = self.stem(corrected_query)
+        print("Stem: completed")
     
         return " ".join(stemmed_query)
 

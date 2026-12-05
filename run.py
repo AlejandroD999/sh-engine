@@ -6,4 +6,4 @@ parsed = parse(parser)
 
 shen = SearchEngine(parsed.query)
 """
-engine = SearchEngine("human")
+engine = SearchEngine("humans")
