@@ -1,3 +1,4 @@
+from data.links import get_filtered_connections
 from data.pages import query_fetch
 from query.query_processor import QueryProcessor
 from rank.ranker import rank
@@ -15,7 +16,12 @@ class SearchEngine:
 
         # TODO Grab articles based on query
         pages = query_fetch(processed)
+        pages_id = [row[0] for row in pages]
+
         # TODO Rank articles
+        filtered_connections = get_filtered_connections(pages_id)
+
+
 
         # TODO Return top articles (Maybe title of top 20)
 

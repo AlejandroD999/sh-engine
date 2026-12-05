@@ -90,3 +90,35 @@ def get_connections():
         cur.close()
     print("Connections retrieved")
     return links
+
+def get_filtered_connections(pages_id: list):
+
+    if not pages_id:
+        print("Connection fetch failed: provide pages_id")
+        return
+
+    placeholder = ','.join(['?'] * len(pages_id))
+    query = f"SELECT source_id, target_id FROM links WHERE source_id IN ({placeholder})"
+
+    with connect_to_db() as conn:
+        cur = conn.cursor()
+        cur.execute(query, tuple(pages_id))
+        links = cur.fetchall()
+        cur.close()
+
+    return links
+    
+
+        
+
+       
+
+
+
+
+
+
+
+
+
+
