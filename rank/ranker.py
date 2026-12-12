@@ -18,7 +18,7 @@ def page_rank(connections):
 
     return nx.pagerank(graph, alpha=0.85)
 
-# Executes process of ranking
+# Ranks pages globally, score saved on db
 def global_rank():
     conns = get_connections()
 
@@ -26,6 +26,7 @@ def global_rank():
 
     update_scores(page_score)
 
+# Rank according to user query
 def sub_rank(conns):
     if not conns:
         print("Failed rank: connections not provided")

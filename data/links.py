@@ -41,8 +41,10 @@ def insert_links(row_data: list):
             print(f"Error during DB operation: {e}")
         cur.close()
 
-def normalize_titles(title):
-    pass
+def normalize_title(raw):
+    title = raw.replace("_", " ")
+
+    return title
 
 
 # TODO Improve: extraction not accurate
@@ -57,16 +59,11 @@ def extract_links(article_text: str):
     PREFIXES = ("file:", "image:", "category:", "template:", "help:", "wikipedia:")
     
     for text in re.finditer(pattern, article_text):
-        print(text)
-        """
-        if text and not text.lower().startswith(PREFIXES):
-            links_set.add(text)
-        """
-    return links
+        t = normalize_title(text.group(1))
 
-        
+        if t and not t.lower().startswith(PREFIXES):
+            links_set.add(t)
 
-    
     return links_set 
 
 def form_links():
