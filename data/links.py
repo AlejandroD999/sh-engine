@@ -41,6 +41,10 @@ def insert_links(row_data: list):
             print(f"Error during DB operation: {e}")
         cur.close()
 
+def normalize_titles(title):
+    pass
+
+
 # TODO Improve: extraction not accurate
 def extract_links(article_text: str):
     # TODO Check differences in words e.g -> Humans and Human and Human being <- considered three different
@@ -49,11 +53,19 @@ def extract_links(article_text: str):
     if not article_text:
         return set() 
 
-    pattern = r'\[\[([^\]|]+)(?:\|[^\]]+)?\]\]'
-    links = re.findall(pattern, article_text)
+    pattern = r'\[\[([^\[\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]'
+    PREFIXES = ("file:", "image:", "category:", "template:", "help:", "wikipedia:")
+    
+    for text in re.finditer(pattern, article_text):
+        print(text)
+        """
+        if text and not text.lower().startswith(PREFIXES):
+            links_set.add(text)
+        """
+    return links
 
-    for link in links:
-        links_set.add(link)
+        
+
     
     return links_set 
 
