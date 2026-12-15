@@ -47,7 +47,6 @@ def normalize_title(raw):
     return title
 
 
-# TODO Improve: extraction not accurate
 def extract_links(article_text: str):
     # TODO Check differences in words e.g -> Humans and Human and Human being <- considered three different
     links_set = set() 

@@ -23,4 +23,12 @@ class SearchEngine:
         ranked = sub_rank(filtered_connections)
 
         # TODO Return top articles (Maybe title of top 20)
+        articles = {}
+        for page in pages:
+            if page[0] in ranked:
+                articles[page[4]] = page[1]
+        
+        for item in articles.items():
+            print(item)
+
 
