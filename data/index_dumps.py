@@ -1,4 +1,4 @@
-from db import insert_page
+from data.pages import insert_page
 import xml.etree.ElementTree as ET
 
 ns = "{http://www.mediawiki.org/xml/export-0.11/}"
@@ -22,11 +22,16 @@ def extract_xml_data(root, prefix):
 
 def index_to_db(pages):
     count = 0
+    PREFIXES = ("file:", "image:", "category:", "template:", "help:", "wikipedia:")
+
     if len(pages) < 1:
         print("Indexing error: pages not provided")
         return
-
+    
     for page in pages:
+        if page['title'].lower().startswith(PREFIXES):
+            print("Found prefix:", page['title'])
+            continue
 
         insert_page(
                 title=page['title'], 
