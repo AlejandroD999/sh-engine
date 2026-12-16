@@ -1,16 +1,12 @@
-import argparse
+from blessed import Terminal
 
+class UI():
+    def __init__(self, terminal):
+        self.term = terminal
 
-def setup_parser():
+    def clear(self):
+        print(self.term.clear())
 
-    parser = argparse.ArgumentParser(prog="sh-engine",
-                                     description="Sh-engine is a tool built to allow developers a fast and highly accessible search engine.",
-                                     epilog="Thank you for supporting this project")
-    
-    parser.add_argument("query")
-
-    return parser
-
-def parse(parser):
-    return parser.parse_args()
-
+if __name__ == "__main__":
+    ui = UI(Terminal())
+    ui.clear()
