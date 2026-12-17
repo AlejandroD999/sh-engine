@@ -11,6 +11,7 @@ class UI():
 
     def intro(self):
         self.clear()
+        print(self.term.set_window_title("Sh-engine"))
         print(self.term.reverse(self.term.center("Sh-Engine")))
         print("Write a query to find matching articles")
         print("")
@@ -28,6 +29,8 @@ class UI():
         return selected
 
     def print_article(self, data):
+        self.clear()
+        print(self.term.reverse(self.term.center(data[1])))
         print(data[0], data[1], data[4])
 
 
