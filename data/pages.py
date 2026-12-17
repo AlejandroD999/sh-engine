@@ -116,3 +116,14 @@ def query_fetch(query):
         cur.close()
          
     return pages 
+
+def get_article(title):
+    create_pages_table()
+
+    with connect_to_db() as conn:
+        cur = conn.cursor()
+
+        cur.execute("SELECT * FROM pages WHERE title = ?", (title,))
+        article = cur.fetchone()
+        cur.close()
+    return article
