@@ -1,5 +1,5 @@
 from engine import SearchEngine
 
-# TODO Install git-lfs by itself 
+# TODO Install git-lfs by itself and pull 
 
-engine = SearchEngine("Human")
+engine = SearchEngine()

@@ -1,8 +1,9 @@
 from blessed import Terminal
+import questionary
 
 class UI():
-    def __init__(self, terminal):
-        self.term = terminal
+    def __init__(self):
+        self.term = Terminal() 
 
 
     def clear(self):
@@ -17,8 +18,20 @@ class UI():
     def get_input(self):
         return input(self.term.bold("Search: "))
 
-    def print_articles(self, articles):
-        pass
+    def select_article(self, choices):
+        print(self.term.dim("\nselect an article for more"))
+        selected = questionary.select(
+                "Articles Found:",
+                choices=list(choices) + ["cancel"]
+                ).ask()
+
+        return selected
+
+    def print_article(self, data):
+        print(data[0], data[1], data[4])
+
+
+
 
 if __name__ == "__main__":
     ui = UI(Terminal())
