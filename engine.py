@@ -19,6 +19,11 @@ class SearchEngine:
         processed = processor.process()
 
         pages = query_fetch(processed)
+
+        if not pages:
+            print("No Articles Found on:", query)
+            print("Search Cancelled")
+            return
         pages_id = [row[0] for row in pages]
 
         # Rank 
