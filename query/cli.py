@@ -1,4 +1,5 @@
 from blessed import Terminal
+from datetime import datetime
 import questionary
 
 class UI():
@@ -20,9 +21,12 @@ class UI():
         return input(self.term.bold("Search: "))
 
     def select_article(self, choices):
+        if not choices:
+            return
+
         print(self.term.dim("\nselect an article for more"))
         selected = questionary.select(
-                "Articles Found:",
+                f"Articles Found ({len(choices)})",
                 choices=list(choices) + ["cancel"]
                 ).ask()
 
@@ -31,7 +35,9 @@ class UI():
     def print_article(self, data):
         self.clear()
         print(self.term.reverse(self.term.center(data[1])))
-        print(data[0], data[1], data[4])
+        datetime_obj = datetime.fromisoformat(data[2])
+        date = datetime_obj.strftime("%m-%d-%Y")
+        print(self.term.rjust("Date: " + date))
 
 
 
