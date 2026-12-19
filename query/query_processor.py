@@ -1,5 +1,6 @@
 from nltk.stem.snowball import SnowballStemmer 
 from spellchecker import SpellChecker
+from query.cli import prompt_success, prompt_fail
 
 class QueryProcessor:
     # Architecural style: Pipeline
@@ -17,7 +18,7 @@ class QueryProcessor:
         # TODO Improve spell check accuracy
 
         if not split_query:
-            print("Spell check error: missing query")
+            prompt_fail("Spell check error: missing query")
             return 
 
         long_word_length = 4
@@ -40,11 +41,11 @@ class QueryProcessor:
         
         # Basic Error Handling
         if not query:
-            print("Stem error: a query must be provided")
+            prompt_fail("Stem error: a query must be provided")
             return
 
         if type(query) != list:
-            print("Stem error: query must be a list")
+            prompt_fail("Stem error: query must be a list")
             return
         
         # Stem process
@@ -64,13 +65,13 @@ class QueryProcessor:
              
         # Phase 2: Spellcheck
         corrected_query = self.spell_check(split_query)
-        print("Spellcheck: completed")
+        prompt_success("Spellcheck: completed")
         
         # TODO Phase 3: Filter stop words
 
         # Phase 4: Stem query
         stemmed_query = self.stem(corrected_query)
-        print("Stem: completed")
+        prompt_success("Stem: completed")
     
         return " ".join(stemmed_query)
 

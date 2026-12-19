@@ -2,6 +2,16 @@ from blessed import Terminal
 from datetime import datetime
 import questionary
 
+def prompt_success(msg):
+    term = Terminal()
+    
+    print(term.green3(msg))
+
+def prompt_fail(msg):
+    term = Terminal()
+
+    print(term.red3(msg))
+
 class UI():
     def __init__(self):
         self.term = Terminal() 
@@ -35,7 +45,7 @@ class UI():
     def pager(self, text):
         # TODO Prepare article: turn links readable, remove confusing
         if not text:
-            print("Page text not provided")
+            prompt_fail("Page text not provided")
             return
 
         offset = 0
@@ -87,17 +97,3 @@ class UI():
                 elif key in ('j',) or key == 'KEY_DOWN':
                     offset += 1
 
-'''
-# Header
-print(self.term.home + self.term.clear, end='')
-print(self.term.reverse(self.term.center(data[1])))
-
-datetime_obj = datetime.fromisoformat(data[2])
-date = datetime_obj.strftime("%m-%d-%Y")
-print(self.term.rjust("Date: " + date))
-'''
-
-if __name__ == "__main__":
-    ui = UI(Terminal())
-    ui.intro()
-    ui.get_input()

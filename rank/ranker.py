@@ -1,5 +1,6 @@
 from data.pages import get_ids, update_scores
 from data.links import get_connections
+from query.cli import prompt_fail
 import networkx as nx
 
 # TODO Make demo pagerank (don't remake the wheel)
@@ -28,8 +29,9 @@ def global_rank():
 
 # Rank according to user query
 def sub_rank(conns):
+
     if not conns:
-        print("Failed rank: connections not provided")
+        prompt_fail("Failed rank: connections not found")
 
     page_score = page_rank(conns)
     # TODO Increase methods of scoring 

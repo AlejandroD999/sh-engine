@@ -100,7 +100,6 @@ def get_connections():
     return links
 
 def get_filtered_connections(pages_id: list):
-
     if not pages_id:
         print("Connection fetch failed: provide pages_id")
         return
