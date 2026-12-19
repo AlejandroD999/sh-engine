@@ -43,7 +43,7 @@ class SearchEngine:
             print("Search Cancelled")
             return
 
-        self.ui.print_article(get_article(title=selected))
+        self.ui.pager(get_article(title=selected))
 
 
 
