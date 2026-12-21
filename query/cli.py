@@ -2,6 +2,8 @@ from blessed import Terminal
 from datetime import datetime
 import questionary
 
+# TODO ? Turn headers into function (self.term.reverce(self.term.center(...)))
+
 def prompt_success(msg):
     term = Terminal()
     
@@ -24,11 +26,13 @@ class UI():
         self.clear()
         print(self.term.set_window_title("Sh-engine"))
         print(self.term.reverse(self.term.center("Sh-Engine")))
-        print("Write a query to find matching articles")
-        print("")
+        print("Sh-engine is a search engine to find Wikipedia articles related to a query.")
+        print(self.term.cornsilk("Type query below to begin your search"))
+        print("Type exit to leave")
 
-    def get_input(self):
-        return input(self.term.bold("Search: "))
+            
+    def get_query(self):
+        return input(self.term.bold("\nSearch: "))
 
     def select_article(self, choices):
         if not choices:
@@ -96,4 +100,23 @@ class UI():
 
                 elif key in ('j',) or key == 'KEY_DOWN':
                     offset += 1
+    def exit(self):
+        pos = self.term.get_location()
+        height = self.term.height 
+        self.clear()
+        with self.term.fullscreen(), self.term.cbreak(), self.term.hidden_cursor():
+            while True:
+                print(self.term.home + self.term.reverse(self.term.center("Exit")))
 
+                print(self.term.move_xy(0, height // 3) + self.term.center("Thank you for supporting this project!"))
+                print(self.term.center("Hope you had a sucessful research"))
+                print(self.term.center("Regards, MoltenDev"))
+                print(self.term.move_xy(0, height - 1) + self.term.reverse(("Press (q) to exit").ljust(self.term.width)),
+                      end="", flush=True)
+
+                key = self.term.inkey(timeout=0.2)
+
+                if not key:
+                    continue
+                if key == 'q':
+                    break

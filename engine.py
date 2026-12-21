@@ -13,7 +13,11 @@ class SearchEngine:
 
     def run(self):
         self.ui.intro()
-        query = self.ui.get_input()
+        query = self.ui.get_query()
+
+        if query.lower() == "exit":
+            self.ui.exit()
+            return
 
         processor = QueryProcessor(query)
         processed = processor.process()
