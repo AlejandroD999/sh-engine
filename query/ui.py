@@ -37,11 +37,23 @@ class UI():
 
         return selected
 
-    def pager(self, text):
-        # TODO Prepare article: turn links readable, remove confusing
-        if not text:
-            prompt_fail("Page text not provided")
+    def clean_page(self, page):
+        # Prepare article: turn links readable, remove confusing
+        # TODO Turn links into readable (not actual links just words)
+        if not page:
+            prompt_fail("Page not provided")
             return
+
+        return page 
+        
+    def pager(self, page):
+
+        page = self.clean_page(page)
+
+        if not page:
+            prompt_fail("Page not provided")
+            return
+
 
         offset = 0
         last_size = None
@@ -49,17 +61,17 @@ class UI():
         top_margin = 3
 
         with self.term.fullscreen(), self.term.cbreak(), self.term.hidden_cursor():
-            print(self.term.home + self.term.reverse(self.term.center(text[1])))
-            obj = datetime.fromisoformat(text[2])
+            print(self.term.home + self.term.reverse(self.term.center(page[1])))
+            obj = datetime.fromisoformat(page[2])
             date = obj.strftime("%m-%d-%Y")
             print(self.term.rjust("Date:" + date))
 
             while True:
                 height = self.term.height - 1
 
-                # Wrap text
+                # Wrap page
                 if last_size != (self.term.width, self.term.height):
-                    lines = self.term.wrap(text[3], width=self.term.width)
+                    lines = self.term.wrap(page[3], width=self.term.width)
                     last_size = (self.term.width, self.term.height)
 
                 # Clamp
