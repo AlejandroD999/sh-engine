@@ -1,6 +1,6 @@
 from data.pages import get_ids, update_scores
 from data.links import get_connections
-from query.cli import prompt_fail
+from query.utils import prompt_fail
 import networkx as nx
 
 # TODO Make demo pagerank (don't remake the wheel)

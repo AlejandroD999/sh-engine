@@ -1,7 +1,8 @@
 from data.links import get_filtered_connections
 from data.pages import query_fetch, get_article
 from query.query_processor import QueryProcessor
-from query.cli import UI, prompt_success, prompt_fail
+from query.ui import UI
+from query.utils import prompt_success, prompt_fail
 from rank.ranker import sub_rank
 
 class SearchEngine:

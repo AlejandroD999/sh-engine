@@ -1,6 +1,6 @@
 from nltk.stem.snowball import SnowballStemmer 
 from spellchecker import SpellChecker
-from query.cli import prompt_success, prompt_fail
+from query.utils import prompt_success, prompt_fail
 
 class QueryProcessor:
     # Architecural style: Pipeline

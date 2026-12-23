@@ -1,18 +1,9 @@
 from blessed import Terminal
 from datetime import datetime
+from query.utils import prompt_success, prompt_fail
 import questionary
 
 # TODO ? Turn headers into function (self.term.reverce(self.term.center(...)))
-
-def prompt_success(msg):
-    term = Terminal()
-    
-    print(term.green3(msg))
-
-def prompt_fail(msg):
-    term = Terminal()
-
-    print(term.red3(msg))
 
 class UI():
     def __init__(self):
