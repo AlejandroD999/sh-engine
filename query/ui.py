@@ -2,6 +2,7 @@ from blessed import Terminal
 from datetime import datetime
 from query.utils import prompt_success, prompt_fail
 import questionary
+import re
 
 # TODO ? Turn headers into function (self.term.reverce(self.term.center(...)))
 
@@ -37,18 +38,25 @@ class UI():
 
         return selected
 
-    def clean_page(self, page):
+    def clean_page(self, page_text):
         # Prepare article: turn links readable, remove confusing
         # TODO Turn links into readable (not actual links just words)
-        if not page:
+
+        if not page_text:
             prompt_fail("Page not provided")
             return
 
-        return page 
+        links_pattern = r"\[\[(?:[^\[\]|]*\|)?([^\[\]|]*)\]\]"
+        links_obj = re.compile(links_pattern)
+        
+        new_text = re.sub(links_pattern, r"\g<1>", page_text)
+
+
+        return new_text 
         
     def pager(self, page):
 
-        page = self.clean_page(page)
+        page_text = self.clean_page(page[3])
 
         if not page:
             prompt_fail("Page not provided")
@@ -71,7 +79,7 @@ class UI():
 
                 # Wrap page
                 if last_size != (self.term.width, self.term.height):
-                    lines = self.term.wrap(page[3], width=self.term.width)
+                    lines = self.term.wrap(page_text, width=self.term.width)
                     last_size = (self.term.width, self.term.height)
 
                 # Clamp
