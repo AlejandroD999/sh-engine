@@ -19,7 +19,9 @@ class UI():
         print(self.term.set_window_title("Sh-engine"))
         print(self.term.reverse(self.term.center("Sh-Engine")))
         print("Sh-engine is a search engine to find Wikipedia articles related to a query.")
-        print(self.term.cornsilk("Type query below to begin your search"))
+        print("The output from this engine\n")
+        print("Text adapted from the Wikipedia article '[title]' ([link]), by Wikipedia contributors, licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Markup removed.")
+        print(self.term.cornsilk("\nType query below to begin your search"))
         print("Type exit to leave")
 
             
@@ -47,12 +49,12 @@ class UI():
             return
 
         links_pattern = r"\[\[(?:[^\[\]|]*\|)?([^\[\]|]*)\]\]"
-        links_obj = re.compile(links_pattern)
-        
-        new_text = re.sub(links_pattern, r"\g<1>", page_text)
+        media_pattern = r"(?i)\[\[:?(?:File|Image|Media|Category):(?:[^\[\]]|\[\[[^\[\]]*\]\])*\]\]"
+        phase_1_text = re.sub(links_pattern, r"\g<1>", page_text)
+        phase_2_text = re.sub(media_pattern, "", phase_1_text)
 
 
-        return new_text 
+        return phase_2_text 
         
     def pager(self, page):
 
