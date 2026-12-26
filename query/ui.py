@@ -50,11 +50,18 @@ class UI():
 
         links_pattern = r"\[\[(?:[^\[\]|]*\|)?([^\[\]|]*)\]\]"
         media_pattern = r"(?i)\[\[:?(?:File|Image|Media|Category):(?:[^\[\]]|\[\[[^\[\]]*\]\])*\]\]"
+        bold_pattern = r"'''(.*?)'''"
+        italic_pattern = r"''(.*?)''"
+
         phase_1_text = re.sub(links_pattern, r"\g<1>", page_text)
         phase_2_text = re.sub(media_pattern, "", phase_1_text)
+        phase_3_text = re.sub(bold_pattern, self.term.bold(r"\g<1>"), phase_2_text)
+        phase_4_text = re.sub(italic_pattern, self.term.italic(r"\g<1>"), phase_3_text)
+        # TODO Clean links 
 
 
-        return phase_2_text 
+
+        return phase_4_text 
         
     def pager(self, page):
 
