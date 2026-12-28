@@ -1,5 +1,6 @@
 from blessed import Terminal
 from datetime import datetime
+import html
 from query.utils import prompt_success, prompt_fail
 import questionary
 import re
@@ -52,16 +53,30 @@ class UI():
         media_pattern = r"(?i)\[\[:?(?:File|Image|Media|Category):(?:[^\[\]]|\[\[[^\[\]]*\]\])*\]\]"
         bold_pattern = r"'''(.*?)'''"
         italic_pattern = r"''(.*?)''"
+        ref_pattern = r"/<ref\b[^>]*\/>|<ref\b[^>]*>[\s\S]*?<\/ref\s*>"
+        dash_pattern = r"\{\{\s*ndash\s*\}\}"
 
+        # Turn links into regular text 
         phase_1_text = re.sub(links_pattern, r"\g<1>", page_text)
+        # Erase media text
         phase_2_text = re.sub(media_pattern, "", phase_1_text)
+        # Match bold font
         phase_3_text = re.sub(bold_pattern, self.term.bold(r"\g<1>"), phase_2_text)
+        # Match italic font
         phase_4_text = re.sub(italic_pattern, self.term.italic(r"\g<1>"), phase_3_text)
-        # TODO Clean links 
+        # Clean references (external links)
+        phase_5_text = re.sub(ref_pattern, "", phase_4_text)
+        # Parse ndash
+        phase_6_text = re.sub(dash_pattern, "\u2013", phase_5_text)
+        # Clean html 
+        phase_7_text = html.unescape(phase_6_text)
+        phase_8_text = phase_7_text.replace("xa0", " ")
 
 
 
-        return phase_4_text 
+
+
+        return phase_8_text 
         
     def pager(self, page):
 
