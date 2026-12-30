@@ -3,9 +3,6 @@ from data.links import get_connections
 from query.utils import prompt_fail
 import networkx as nx
 
-# TODO Make demo pagerank (don't remake the wheel)
-#   - When finishing, make own if needed
-
 def page_rank(connections):
 
     if not connections:
@@ -27,3 +24,9 @@ def global_rank():
 
     update_scores(page_score)
 
+def sub_rank(self, query, matching_articles):
+    # TODO Add checks to increase / decrease score
+    # score relative to size of pagerank
+    # Make according to quey
+    # matching_articles are db filtered articles 
+    pass

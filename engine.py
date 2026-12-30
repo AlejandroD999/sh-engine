@@ -1,5 +1,6 @@
 from data.links import get_filtered_connections
 from data.pages import query_fetch, get_article
+from data.index_dumps import index 
 from query.query_processor import QueryProcessor
 from query.ui import UI
 from query.utils import prompt_success, prompt_fail
@@ -10,6 +11,14 @@ class SearchEngine:
 
         # Remove after testing
         self.run()
+
+    def init(self):
+        # TODO Check if existing data (has_data)
+        # TODO index pages
+        # TODO Create connections
+        # TODO global rank
+        pass
+        
 
     def run(self):
         self.ui.intro()
@@ -29,13 +38,8 @@ class SearchEngine:
             print("Search Cancelled")
             return
 
+        # TODO Implement sub_rank
         pages = sorted(pages, key=lambda page: page[4], reverse=True)
-
-
-        pages_id = [row[0] for row in pages]
-        # filtered_connections = get_filtered_connections(pages_id)
-        
-        
         
         # Merge ranked scores wit articles
         articles = {}
