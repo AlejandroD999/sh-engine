@@ -27,13 +27,3 @@ def global_rank():
 
     update_scores(page_score)
 
-# Rank according to user query
-def sub_rank(conns):
-
-    if not conns:
-        prompt_fail("Failed rank: connections not found")
-
-    page_score = page_rank(conns)
-    # TODO Increase methods of scoring 
-
-    return page_score

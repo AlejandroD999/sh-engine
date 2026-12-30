@@ -3,7 +3,6 @@ from data.pages import query_fetch, get_article
 from query.query_processor import QueryProcessor
 from query.ui import UI
 from query.utils import prompt_success, prompt_fail
-from rank.ranker import sub_rank
 
 class SearchEngine:
     def __init__(self):
@@ -29,10 +28,13 @@ class SearchEngine:
             prompt_fail("No Articles Found on: " + processed)
             print("Search Cancelled")
             return
-        pages_id = [row[0] for row in pages]
 
-        # TODO Rank 
-        filtered_connections = get_filtered_connections(pages_id)
+        pages = sorted(pages, key=lambda page: page[4], reverse=True)
+
+
+        pages_id = [row[0] for row in pages]
+        # filtered_connections = get_filtered_connections(pages_id)
+        
         
         
         # Merge ranked scores wit articles
