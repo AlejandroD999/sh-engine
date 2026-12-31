@@ -1,5 +1,6 @@
-from data.links import get_filtered_connections
-from data.pages import query_fetch, get_article
+from data.db import table_exists
+from data.links import create_links_table, get_filtered_connections
+from data.pages import create_pages_table, query_fetch, get_article
 from data.index_dumps import index 
 from query.query_processor import QueryProcessor
 from query.ui import UI
@@ -8,16 +9,21 @@ from query.utils import prompt_success, prompt_fail
 class SearchEngine:
     def __init__(self):
         self.ui= UI()
+        self.setup()
 
-        # Remove after testing
-        self.run()
 
-    def init(self):
-        # TODO Check if existing data (has_data)
+
+    def setup(self):
+        # Setup DB 
+        if not table_exists("pages") or not table_exists("links"):
+            create_pages_table()
+            prompt_success("Pages table created")
+            create_links_table()
+            prompt_success("Links table created")
+         
         # TODO index pages
         # TODO Create connections
         # TODO global rank
-        pass
         
 
     def run(self):
