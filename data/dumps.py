@@ -43,8 +43,8 @@ def index_to_db(pages):
         print("Pages Indexed:", count)
     
 
-def index():
-    tree = ET.parse("wiki_dumps.xml")
+def index_xml_dumps(file_location):
+    tree = ET.parse(file_location)
     root = tree.getroot()
 
     pages = extract_xml_data(root, ns)
