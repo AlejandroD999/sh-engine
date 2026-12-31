@@ -2,7 +2,7 @@ import sqlite3
 
 # TODO Fix import paths: possibly cretate paths.py
 def connect_to_db():
-    return sqlite3.connect("data/art.db")
+    return sqlite3.connect("data/articles.db")
 
 def table_exists(table_name):
     with connect_to_db() as conn:

@@ -1,10 +1,17 @@
 from data.db import table_exists
 from data.links import create_links_table, get_filtered_connections
 from data.pages import create_pages_table, query_fetch, get_article
-from data.index_dumps import index 
+from data.dumps import index_xml_dumps
+from pathlib import Path
 from query.query_processor import QueryProcessor
 from query.ui import UI
 from query.utils import prompt_success, prompt_fail
+
+SCRIPT_PATH = Path(__file__).resolve()
+SCRIPT_DIR = SCRIPT_PATH.parent
+
+
+
 
 class SearchEngine:
     def __init__(self):
@@ -21,7 +28,10 @@ class SearchEngine:
             create_links_table()
             prompt_success("Links table created")
          
-        # TODO index pages
+        # Index pages
+        # TODO Error handlig (file not found)
+        index_xml_dumps(SCRIPT_DIR / "data" / "wiki_dumps.xml")
+
         # TODO Create connections
         # TODO global rank
         
